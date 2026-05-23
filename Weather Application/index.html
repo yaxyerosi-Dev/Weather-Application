@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center p-6">
+
+  <div class="bg-white/20 backdrop-blur-lg shadow-2xl rounded-3xl w-full max-w-5xl p-8 border border-white/30">
+
+    <h1 class="text-4xl font-bold text-center text-white mb-8">
+      Weather Application
+    </h1>
+
+    <!-- Search -->
+    <div class="flex flex-col md:flex-row gap-4 mb-8">
+      <input
+        type="text"
+        id="city"
+        placeholder="Search city..."
+        class="flex-1 px-5 py-4 rounded-2xl outline-none text-gray-700 text-lg"
+      >
+
+      <button
+        onclick="getWeather()"
+        class="bg-white text-blue-600 font-bold px-8 py-4 rounded-2xl hover:scale-105 transition"
+      >
+        Search
+      </button>
+    </div>
+
+    <!-- Weather Box -->
+    <div id="weatherBox" class="hidden">
+
+      <div class="grid lg:grid-cols-2 gap-8">
+
+        <!-- Current Weather -->
+        <div class="bg-white/30 rounded-3xl p-8 text-white">
+
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="cityName" class="text-4xl font-bold"></h2>
+              <p id="weatherType" class="text-lg opacity-80 mt-2"></p>
+            </div>
+
+            <img id="weatherIcon" class="w-28" />
+          </div>
+
+          <h1 id="temperature" class="text-7xl font-bold mt-8">0°C</h1>
+
+          <div class="grid grid-cols-2 gap-6 mt-10">
+
+            <div class="bg-white/20 p-5 rounded-2xl">
+              <p>Humidity</p>
+              <h2 id="humidity" class="text-3xl font-bold mt-2">0%</h2>
+            </div>
+
+            <div class="bg-white/20 p-5 rounded-2xl">
+              <p>Wind Speed</p>
+              <h2 id="wind" class="text-3xl font-bold mt-2">0 km/h</h2>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Forecast -->
+        <div class="bg-white/30 rounded-3xl p-8 text-white">
+          <h2 class="text-3xl font-bold mb-6">5-Day Forecast</h2>
+          <div id="forecast" class="space-y-4"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="main.js"></script>
+
+</body>
+</html>
